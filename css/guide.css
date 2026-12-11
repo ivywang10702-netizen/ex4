@@ -1,0 +1,211 @@
+/* 圖鑑頁面與導讀 */
+.guide-page {
+    background-color: #eef8fc;
+}
+
+.guide-gallery {
+    width: min(88%, 1260px);
+    margin: 44px auto 0;
+}
+
+.guide-gallery > h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.gallery-intro {
+    max-width: 38rem;
+    margin: 0 auto 34px;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+/* 上方的三個分類按鈕 */
+.gallery-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 30px;
+}
+
+.gallery-tab {
+    padding: 13px 3px;
+    border: 0;
+    border-top: 4px solid var(--line);
+    background: #e0f2fa;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.gallery-tab:hover {
+    background: var(--pink);
+}
+
+.gallery-tab[aria-pressed="true"] {
+    border-top-color: var(--ink);
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+}
+
+.gallery-tab:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -3px;
+}
+
+/* 行為卡片：桌機三欄 */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.behavior-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+}
+
+.behavior-visual {
+    aspect-ratio: 4 / 3;
+    background: #f5ebd8 center / cover no-repeat;
+}
+
+/* 三欄兩列的合圖，每張卡顯示其中一格 */
+.behavior-visual.behavior-sprite {
+    background-image: url("../images/guide-poses.jpg");
+    background-size: 300% 200%;
+}
+
+.behavior-copy {
+    padding: 18px 20px 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.behavior-copy h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.behavior-copy dl {
+    margin: 0;
+}
+
+.behavior-copy dt {
+    font-weight: bold;
+}
+
+.behavior-copy dd {
+    margin: 0 0 9px;
+}
+
+.behavior-copy dd:last-child {
+    margin-bottom: 0;
+}
+
+/* 容易看錯的三個動作：標題置中，內容排成三張筆記卡 */
+.guide-gallery .reading-notes {
+    display: block;
+    width: 100%;
+    margin: 56px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid #d8cdaa;
+}
+
+.guide-gallery .reading-notes h2 {
+    margin: 0 0 18px;
+    color: var(--ink);
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    line-height: 1.35;
+    text-align: center;
+}
+
+.guide-gallery .reading-notes dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    border: 0;
+}
+
+.guide-gallery .reading-notes dl > div {
+    display: block;
+    padding: 16px 18px 18px;
+    border: 1px solid #e5ddcd;
+    border-radius: 12px;
+    background-color: #fffefa;
+}
+
+.guide-gallery .reading-notes dt {
+    margin-bottom: 8px;
+    color: #124b76;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.guide-gallery .reading-notes dd {
+    margin: 0;
+    color: #435b6a;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* 頁尾的 RSPCA、ASPCA 資料來源 */
+.guide-page footer .gallery-sources {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.guide-page footer .gallery-sources a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 平板：行為卡片一排兩張 */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 手機：三則提醒上下排列 */
+@media (max-width: 768px) {
+    .guide-gallery .reading-notes {
+        margin-top: 36px;
+        padding-top: 16px;
+    }
+
+    .guide-gallery .reading-notes dl {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+/* 窄螢幕：行為卡片一排一張 */
+@media (max-width: 600px) {
+    .guide-gallery {
+        width: 90%;
+        margin-top: 29px;
+    }
+
+    .gallery-tabs {
+        margin-bottom: 18px;
+    }
+
+    .gallery-tab {
+        font-size: 1rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

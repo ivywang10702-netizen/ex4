@@ -1,0 +1,83 @@
+[
+    {
+        "id": "relaxed",
+        "label": "放鬆自在",
+        "cards": [
+            {
+                "title": "趴下休息",
+                "observation": "身體自然地趴下，四肢和尾巴鬆鬆地靠在地面。",
+                "response": "讓牠照自己的步調休息。",
+                "alt": "黃金獵犬放鬆地趴著休息",
+                "image": "images/relax.jpg"
+            },
+            {
+                "title": "眼神柔和",
+                "observation": "眼睛和臉部表情柔和，耳朵維持平常的位置。",
+                "response": "看看牠是否願意自己靠過來。",
+                "alt": "坐著、眼神柔和的黑白邊境牧羊犬",
+                "spritePosition": "left top"
+            },
+            {
+                "title": "自然站立",
+                "observation": "四腳自然承重，身體沒有明顯往前逼近或往後縮。",
+                "response": "保持平常的距離，觀察牠下一步怎麼做。",
+                "alt": "四腳踏地自然站立的臘腸犬",
+                "spritePosition": "center top"
+            }
+        ]
+    },
+    {
+        "id": "playful",
+        "label": "想玩互動",
+        "cards": [
+            {
+                "title": "前低後高",
+                "observation": "牠把前腳伸出、胸口壓低、屁股抬高，可能是在邀請玩耍。",
+                "response": "如果牠繼續主動邀請，可以用玩具回應。",
+                "alt": "柯基前腳伸出、屁股抬高",
+                "image": "images/play.jpg"
+            },
+            {
+                "title": "叼玩具靠近",
+                "observation": "牠帶著玩具靠近你，停下來等你注意牠。",
+                "response": "可以把玩具滾出去，看看牠想不想追。",
+                "alt": "黃金獵犬嘴裡叼著一顆玩具球",
+                "spritePosition": "right top"
+            },
+            {
+                "title": "輕快地跳開",
+                "observation": "牠以鬆軟的姿勢跳開，有時會回頭或跑回來。",
+                "response": "稍微停一下，看看牠會不會自己回來繼續玩。",
+                "alt": "穿著毛衣的貴賓犬輕快地跳開",
+                "spritePosition": "left bottom"
+            }
+        ]
+    },
+    {
+        "id": "space",
+        "label": "想要空間",
+        "cards": [
+            {
+                "title": "轉頭退開",
+                "observation": "牠把頭轉到一旁，並將身體或腳步移開。",
+                "response": "停下靠近的動作，給牠空間自行離開。",
+                "alt": "柴犬把頭轉開並抬起前腳",
+                "image": "images/space.jpg"
+            },
+            {
+                "title": "反覆舔鼻子",
+                "observation": "在沒有食物的互動中，反覆舔鼻子可能是牠感到不安的線索之一。",
+                "response": "先停一下，順便看看牠有沒有轉頭或退開。",
+                "alt": "米格魯短暫伸出舌頭舔鼻子",
+                "spritePosition": "center bottom"
+            },
+            {
+                "title": "身體壓低、尾巴夾住",
+                "observation": "牠壓低身體、耳朵往後，尾巴收在後腿之間。",
+                "response": "拉開距離，留一條路讓牠自己離開。",
+                "alt": "牧羊犬身體壓低、尾巴收在後腿之間",
+                "spritePosition": "right bottom"
+            }
+        ]
+    }
+]

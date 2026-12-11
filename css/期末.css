@@ -1,0 +1,764 @@
+@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;600;700;800&display=swap');
+/* 共用色票：首頁以黃為主，兩頁共用深藍文字 */
+:root {
+    --paper: #fffefa;
+    --ink: #124b76;
+    --accent: #155e90;
+    --nav-bg: #e7f6fc;
+    --yellow: #feeda2;
+    --pink: #fff6d3;
+    --line: #b5d5e8;
+    --swiper-theme-color: var(--accent);
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 2rem;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Roboto", sans-serif;
+}
+
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+a {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* 頁首 Logo 與手機版選單 */
+header {
+    display: flex;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+}
+
+.logo {
+    flex: 1;
+    text-align: center;
+}
+
+.logo img {
+    width: 8%;
+    padding: 10px;
+}
+
+.menu {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+}
+
+.menu svg {
+    display: block;
+    width: 100%;
+}
+
+/* 兩頁共用的淺藍導覽，黃色標出目前所在頁 */
+nav {
+    flex: 0 0 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000000;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    background: var(--nav-bg);
+}
+
+nav a {
+    flex: 0 0 10%;
+    white-space: nowrap;
+    padding: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: var(--pink);
+}
+
+nav a[aria-current="page"] {
+    background: var(--yellow);
+}
+
+/* 首頁雙張封面 */
+.swiper {
+    width: 100%;
+    height: 90vh;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--nav-bg);
+}
+
+.swiper-slide h1 {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 100px);
+    line-height: 1.2;
+    color: var(--ink);
+    text-shadow: 0 0 12px var(--paper);
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-pagination-bullet {
+    width: 20px;
+    height: 20px;
+}
+
+/* 首頁介紹與說明書 */
+section {
+    display: flex;
+    flex-wrap: wrap;
+    width: 80%;
+    margin: 30px auto 0;
+}
+
+#intro {
+    scroll-margin-top: 64px;
+}
+
+section h1 {
+    flex: 0 0 100%;
+    color: var(--ink);
+    text-align: center;
+}
+
+.section-intro {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+/* 首頁說明書：桌機左圖右文 */
+#handbook article {
+    flex: 1;
+    height: auto;
+    min-height: 450px;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    border-radius: 20px 0 0 20px;
+    background: var(--paper);
+}
+
+.content {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 450px;
+}
+
+.a_left {
+    flex: 2;
+    padding: 2%;
+    box-sizing: border-box;
+}
+
+.a_right {
+    flex: 1;
+    padding: 4%;
+    box-sizing: border-box;
+    text-align: left;
+    line-height: 2rem;
+}
+
+.a_left img,
+.a_right img {
+    float: left;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 首頁側欄用亮黃標示選取的頁籤 */
+#handbook aside {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+#handbook .list {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: 2px solid var(--accent);
+    border-left: 0;
+    border-radius: 0 20px 20px 0;
+    font: inherit;
+    color: var(--ink);
+    background: var(--nav-bg);
+    cursor: pointer;
+}
+
+#handbook .list:hover {
+    background: var(--pink);
+}
+
+#handbook .list.ch_bg {
+    background: var(--yellow);
+}
+
+/* 共用的回到頁首按鈕和頁尾 */
+.totopbt {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000000;
+}
+
+.totopbt a {
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    background: var(--accent);
+    color: white;
+}
+
+.totopbt a:hover {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+footer {
+    clear: both;
+    width: 100%;
+    padding: 50px 0;
+    text-align: center;
+    background: var(--nav-bg);
+}
+
+/* RWD 手機版：說明書按鈕移到圖片上方 */
+@media (max-width: 768px) {
+    .logo img {
+        width: 30%;
+    }
+
+    .menu {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 12%;
+        display: block;
+        cursor: pointer;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        border-top: 1px solid var(--accent);
+    }
+
+    .swiper {
+        height: 70vh;
+    }
+
+    .swiper-slide h1 {
+        font-size: clamp(2rem, 9vw, 80px);
+    }
+
+    .swiper-slide img {
+        object-fit: contain;
+        object-position: center 70%;
+    }
+
+    section {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    #handbook aside {
+        order: 1;
+        flex-direction: row;
+        flex: 0 0 50px;
+    }
+
+    #handbook .list {
+        border: 2px solid var(--accent);
+        border-bottom: 0;
+        border-radius: 10px 10px 0 0;
+    }
+
+    #handbook article {
+        order: 2;
+        flex: none;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .a_left img,
+    .a_right img {
+        height: auto;
+    }
+
+    .a_left,
+    .a_right {
+        flex: none;
+    }
+
+    .a_right {
+        padding: 6%;
+    }
+
+    .a_right h2 {
+        font-size: 2rem;
+    }
+}
+/* 兩頁共用圓體 */
+body {
+    font-family: "Chiron GoRound TC", "Microsoft JhengHei", sans-serif;
+    font-weight: 400;
+}
+
+/* 讓選單、說明書按鈕和圖鑑分類都使用同一套字體 */
+button {
+    font-family: inherit;
+}
+
+nav a,
+#handbook .list,
+#guide-tabs .gallery-tab {
+    font-weight: 600;
+}
+
+/* 主標題：最粗，區分封面主標和區塊標題 */
+h1 {
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+}
+
+section h1,
+.guide-gallery > h1 {
+    font-size: clamp(1.85rem, 4vw, 3rem);
+}
+
+/* 副標題：說明書的小標、圖鑑卡片名稱 */
+#handbook .a_right h2,
+.guide-gallery .behavior-copy h2 {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* 內文：一般字重，留一點行距 */
+.section-intro,
+#handbook .a_right p,
+.guide-gallery .gallery-intro,
+.guide-gallery .behavior-copy dd {
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* 圖鑑卡片內的小標，例如觀察線索、怎麼回應 */
+.guide-gallery .behavior-copy dt {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* 圖鑑內頁：奶油黃頁底、亮黃色導覽 */
+body.guide-page {
+    background-color: #fff8dc;
+}
+
+.guide-page #main-nav {
+    background-color: #feeda2;
+}
+
+/* 內頁導覽移入時帶淡藍色 */
+.guide-page #main-nav a:hover {
+    background-color: #e0f2fa;
+    color: #8dceff;
+}
+
+/* 內頁導覽目前選中的頁面：深藍底、白字 */
+.guide-page #main-nav a[aria-current="page"] {
+    background-color: #8ec6ec;
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* 未選取：淡黃底、深藍字 */
+.guide-page #guide-tabs .gallery-tab {
+    background-color: #fff0b7;
+    border-top-color: #aed0ff;
+    color: #93d0ff; /* 右邊兩個按鈕的文字顏色 */
+}
+
+/* 滑鼠移上去：淡藍底、深藍字 */
+.guide-page #guide-tabs .gallery-tab:hover {
+    background-color: #e0f2fa;
+    color: #9ed4fd;
+}
+
+/* 選取後：深藍底、白字 */
+.guide-page #guide-tabs .gallery-tab[aria-pressed="true"] {
+    background-color:   #fcfeff;
+    border-top-color: #8fceff;
+    color: #124b76;
+    font-weight: 800;
+}
+
+/* 暖白卡片把圖片和文字從黃底分出來 */
+.guide-page #guide-panels .behavior-card {
+    background-color: #fffefa;
+    border-color: #d8c783;
+}
+
+/* 內頁頁尾呼應黃色導覽 */
+.guide-page footer {
+    background-color: #fff0b7;
+}
+footer {
+    margin-top: 56px;
+}
+
+@media (max-width: 768px) {
+    footer {
+        margin-top: 32px;
+    }
+}
+/* 首頁：圖鑑搶先看 */
+.guide-preview {
+    display: block;
+    width: min(80%, 1080px);
+    margin: 48px auto 0;
+}
+
+.guide-preview h2,
+.reading-notes h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.preview-lead {
+    margin: 0 0 18px;
+    font-size: 1rem;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.preview-card {
+    display: block;
+    padding-top: 10px;
+    border-top: 1px solid #d8cdaa;
+}
+
+.preview-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.preview-card h3 {
+    margin: 8px 0 2px;
+    font-size: 1.2rem;
+}
+
+.preview-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.preview-card:hover h3,
+.preview-card:focus-visible h3 {
+    text-decoration: underline;
+}
+
+/* 內頁：容易看錯的三個動作 */
+.reading-notes {
+    display: block;
+    width: min(100%, 860px);
+    margin: 44px auto 0;
+}
+
+.reading-notes dl {
+    margin: 12px 0 0;
+    border-top: 1px solid #d8cdaa;
+}
+
+.reading-notes dl > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5ddcd;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.reading-notes dt {
+    font-weight: 700;
+}
+
+.reading-notes dd {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .guide-preview {
+        width: 90%;
+    }
+
+    .preview-grid,
+    .reading-notes dl > div {
+        grid-template-columns: 1fr;
+    }
+
+    .reading-notes dl > div {
+        gap: 2px;
+    }
+}
+/* 圖鑑下方的補充筆記 */
+.guide-gallery .reading-notes {
+    display: block;
+    width: 100%;
+    margin: 56px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid #d8cdaa;
+}
+
+.guide-gallery .reading-notes h2 {
+    margin: 0 0 18px;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    line-height: 1.35;
+}
+
+.guide-gallery .reading-notes dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    border: 0;
+}
+
+.guide-gallery .reading-notes dl > div {
+    display: block;
+    padding: 16px 18px 18px;
+    border: 1px solid #e5ddcd;
+    border-radius: 12px;
+    background-color: #fffefa;
+}
+
+.guide-gallery .reading-notes dt {
+    margin-bottom: 7px;
+    color: #124b76;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.guide-gallery .reading-notes dd {
+    margin: 0;
+    color: #435b6a;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Footer 的資料來源比版權文字小一點 */
+footer .gallery-sources {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+footer .gallery-sources a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 手機一欄，讓每則提醒有足夠寬度 */
+@media (max-width: 768px) {
+    .guide-gallery .reading-notes {
+        margin-top: 36px;
+        padding-top: 16px;
+    }
+
+    .guide-gallery .reading-notes dl {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+/* 兩個區塊的標題，以及首頁預覽的介紹句置中 */
+#preview-title,
+#notes-title,
+.guide-preview .preview-lead {
+    text-align: center;
+}
+
+/* 預覽圖片的上浮動畫 */
+.guide-preview .preview-card img {
+    transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+/* 滑鼠移入或鍵盤選到卡片時，讓圖片微微突出 */
+.guide-preview .preview-card:hover img,
+.guide-preview .preview-card:focus-visible img {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 8px 18px rgba(18, 75, 118, 0.14);
+}
+
+/* 使用者偏好減少動態效果時，只顯示陰影 */
+@media (prefers-reduced-motion: reduce) {
+    .guide-preview .preview-card img {
+        transition: none;
+    }
+
+    .guide-preview .preview-card:hover img,
+    .guide-preview .preview-card:focus-visible img {
+        transform: none;
+    }
+}
+/* 桌機：Logo 和導覽並排，捲動時整列留在上方 */
+.site-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 0 5%;
+    border-bottom: 1px solid #c9dce3;
+    background: #e7f6fc;
+}
+
+/* 圖鑑內頁沿用黃色導覽底 */
+.guide-page .site-bar {
+    background: #feeda2;
+    border-bottom-color: #e9cf76;
+}
+
+/* 收掉原本 Logo 區的高度與圖片留白 */
+.site-bar header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    background: transparent;
+}
+
+.site-bar .logo {
+    flex: none;
+}
+
+.site-bar .logo a {
+    display: block;
+}
+
+.site-bar .logo img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    object-fit: contain;
+}
+
+/* 導覽放在右邊，選中的頁面顏色沿用原本設定 */
+.site-bar #main-nav,
+.guide-page .site-bar #main-nav {
+    position: static;
+    flex: 0 1 auto;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+}
+
+.site-bar #main-nav a {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* 點「認識狗狗」時，讓區塊標題露在導覽下方 */
+#intro {
+    scroll-margin-top: 76px;
+}
+
+@media (max-width: 768px) {
+    .site-bar {
+        display: block;
+        min-height: 0;
+        padding: 0 16px;
+    }
+
+    .site-bar header {
+        justify-content: space-between;
+        min-height: 54px;
+    }
+
+    .site-bar .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .site-bar .menu {
+        position: static;
+        display: block;
+        width: 32px;
+        transform: none;
+    }
+
+    .site-bar #main-nav {
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 8px;
+    }
+
+    .site-bar #main-nav a {
+        padding: 7px 12px;
+        border-top: 0;
+    }
+
+    #intro {
+        scroll-margin-top: 66px;
+    }
+}
