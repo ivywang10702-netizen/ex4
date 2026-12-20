@@ -209,3 +209,133 @@
         gap: 16px;
     }
 }
+/* 圖鑑頁小測驗 */
+.guide-gallery .dog-quiz {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #e9d79d;
+    border-radius: 20px;
+    background: #fff8df;
+    color: #174f70;
+    line-height: 1.6;
+}
+
+.dog-quiz > h2 {
+    margin: 0 0 0.5rem;
+    text-align: center;
+}
+
+.dog-quiz > p {
+    margin: 0 auto 1.5rem;
+    text-align: center;
+}
+
+.dog-quiz .quiz-question {
+    min-inline-size: 0;
+    margin: 0 0 1.25rem;
+    padding: 0.75rem;
+    border: 1px solid #c6dce8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.quiz-question legend {
+    padding: 0 0.3rem;
+    font-weight: 700;
+}
+
+.quiz-question label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.quiz-question label + label {
+    margin-top: 0.35rem;
+}
+
+.quiz-question label:hover,
+.quiz-question label:focus-within,
+.quiz-question label:has(input:checked) {
+    background: #e8f4fb;
+}
+
+.quiz-question input {
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: #195f8b;
+}
+
+.dog-quiz .quiz-feedback {
+    margin: 0.75rem 0 0;
+    padding: 0.65rem 0.75rem;
+    border-left: 3px solid #195f8b;
+    background: #eef7fc;
+}
+
+.dog-quiz .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.quiz-actions button {
+    padding: 0.6rem 1.15rem;
+    border: 1px solid #195f8b;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.quiz-submit {
+    background: #195f8b;
+    color: #fff;
+}
+
+.quiz-reset {
+    background: #fff;
+    color: #195f8b;
+}
+
+.dog-quiz .quiz-result {
+    margin: 1rem 0 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.dog-quiz .quiz-result:empty {
+    margin: 0;
+}
+/* 白底和邊框放在外層，讓題目完整留在卡片內 */
+.dog-quiz .quiz-card {
+    margin-bottom: 1rem;
+    padding: clamp(0.9rem, 3vw, 1.4rem);
+    border: 1px solid #c6dce8;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.dog-quiz .quiz-question {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.dog-quiz .quiz-question legend {
+    max-inline-size: 100%;
+    margin-bottom: 0.65rem;
+    padding: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}

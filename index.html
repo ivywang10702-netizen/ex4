@@ -14,7 +14,7 @@
 </head>
 
 <body id="gototop">
-    <!-- Logo 和導覽都放在同一個 site-bar 裡 -->
+    <!-- Logo 和導覽列 -->
     <div class="site-bar">
         <header>
             <div class="logo">
@@ -34,7 +34,6 @@
 
         <nav id="main-nav" aria-label="主導覽">
             <a href="index.html" aria-current="page">首頁</a>
-            <a href="#intro">認識狗狗</a>
             <a href="guide.html">狗狗肢體語言圖鑑</a>
         </nav>
     </div>
@@ -58,18 +57,19 @@
         <div class="swiper-pagination"></div>
     </div>
 
-    <!-- 封面下方的狗狗小知識 -->
+    <!-- 先認識狗狗，再帶到散步前的情境 -->
     <section id="intro" aria-labelledby="intro-title">
         <h1 id="intro-title">— 認識狗狗 —</h1>
         <p class="section-intro">
-            狗狗會用叫聲、表情和身體姿勢傳達訊息。耳朵往哪裡轉、尾巴怎麼擺、身體有沒有放鬆，都是觀察線索。
-            例如，看到狗狗搖尾巴時，也可以看看牠正在靠近還是退開，以及當時發生了甚麼事。
+            狗狗是人類馴養的動物，也是許多家庭的生活夥伴。
+            和人相處時，牠會留意我們的語氣和動作，也會記住每天反覆發生的小事。
+            光是看到你拿起牽繩，牠可能就已經在等著出門了。
         </p>
     </section>
 
-    <!-- 首頁說明書：三組圖文與側欄按鈕依序對應 -->
+    <!-- 三組圖文和側欄按鈕依序對應 -->
     <section id="handbook" aria-labelledby="handbook-title">
-        <h1 id="handbook-title">— 狗狗行為說明書 —</h1>
+        <h1 id="handbook-title">— ✩狗狗行為說明書✩ —</h1>
 
         <article>
             <div class="content">
@@ -77,8 +77,12 @@
                     <img src="images/relax.jpg" alt="趴著休息的黃金獵犬">
                 </div>
                 <div class="a_right">
-                    <h2>認識狗狗的行為</h2>
-                    <p>狗狗有時主動靠過來，有時想安靜地待著。這份說明書從日常姿勢和動作出發，帶你認識狗狗可能想表達的意思。</p>
+                    <h2>一拿牽繩，牠就跑來了？</h2>
+                    <p>
+                        原本趴著休息的狗狗，看到你拿起牽繩，忽然起身跑到門口。
+                        牠可能已經把「拿牽繩」和「出門散步」連在一起。
+                        下次可以看看牠到了門口之後，是來回走動，還是安靜地坐著等你。
+                    </p>
                 </div>
             </div>
 
@@ -87,8 +91,11 @@
                     <img src="images/play.jpg" alt="前腳壓低、屁股抬高的柯基">
                 </div>
                 <div class="a_right">
-                    <h2>狗狗怎麼溝通？</h2>
-                    <p>狗狗會用叫聲、表情和身體動作傳遞訊息。看到牠搖尾巴時，也可以留意牠的身體是鬆鬆的還是僵硬的，以及牠正在靠近還是退開。</p>
+                    <h2>狗狗怎麼邀你一起玩？</h2>
+                    <p>
+                        看看圖裡的柯基。牠把前腳往前伸、胸口壓低，屁股還抬著。
+                        如果牠接著輕快地跳開，又回頭看看你，這一連串動作可能是在邀你一起玩。
+                    </p>
                 </div>
             </div>
 
@@ -99,10 +106,11 @@
                 <div class="a_right">
                     <h2>從哪裡開始觀察？</h2>
                     <p>
-                        1. 先看牠平常放鬆的樣子。<br>
-                        2. 留意耳朵、尾巴和姿勢的變化。<br>
-                        3. 想想剛發生甚麼事，看看牠下一步怎麼做。<br>
+                        1. 先熟悉牠平常放鬆的樣子。<br>
+                        2. 看牠轉頭或抬腳時，身體是放鬆還是緊繃。<br>
+                        3. 想想剛才發生了什麼，再看牠接著是靠近、停住，還是退開。
                     </p>
+                    <p><a href="#preview-title">往下看三種常見動作 ↓</a></p>
                 </div>
             </div>
         </article>
@@ -114,27 +122,30 @@
         </aside>
     </section>
 
+    <!-- 點卡片後，直接開啟圖鑑的對應分類 -->
     <section class="guide-preview" aria-labelledby="preview-title">
-        <h2 id="preview-title">! 圖鑑搶先看 !</h2>
-        <p class="preview-lead">從三種日常情境，看看狗狗可能想表達甚麼。</p>
+        <h2 id="preview-title">🐾圖鑑搶先看 !</h2>
+        <p class="preview-lead">
+            選一個你看過的動作，到圖鑑看看牠可能想表達什麼，以及你可以怎麼回應。
+        </p>
 
         <div class="preview-grid">
             <a class="preview-card" href="guide.html#relaxed">
                 <img src="images/relax.jpg" alt="">
-                <h3>放鬆自在 →</h3>
-                <p>看看牠舒服時的眼神、站姿和休息姿勢。</p>
+                <h3>趴著休息 →</h3>
+                <p>放鬆自在｜看看牠休息時的眼神和身體姿勢。</p>
             </a>
 
             <a class="preview-card" href="guide.html#playful">
                 <img src="images/play.jpg" alt="">
-                <h3>想玩互動 →</h3>
-                <p>從前低後高到叼玩具，認識牠邀玩的方式。</p>
+                <h3>前腳壓低、屁股抬高 →</h3>
+                <p>想玩互動｜除了前低後高，牠還會怎麼邀你玩？</p>
             </a>
 
             <a class="preview-card" href="guide.html#space">
                 <img src="images/space.jpg" alt="">
-                <h3>想要空間 →</h3>
-                <p>留意轉開頭、退一步這些容易錯過的動作。</p>
+                <h3>轉開頭、抬起前腳 →</h3>
+                <p>想要空間｜有人靠近時，留意牠接下來有沒有往後退。</p>
             </a>
         </div>
     </section>

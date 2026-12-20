@@ -139,3 +139,61 @@ window.addEventListener('hashchange', showCategoryFromHash);
         });
     }
 });
+$(function () {
+    const $quiz = $('#dog-quiz-form');
+
+    if (!$quiz.length) {
+        return;
+    }
+
+    const questions = [
+        {
+            name: 'tail',
+            answer: 'pause',
+            explanation: '搖尾巴要搭配移動方向一起看。牠正在後退時，可以先停下來，留點空間。'
+        },
+        {
+            name: 'play',
+            answer: 'invite',
+            explanation: '前低後高，加上輕快跳開又回頭，可能是一連串邀玩動作。'
+        },
+        {
+            name: 'nose',
+            answer: 'context',
+            explanation: '舔鼻子可能出現在不同情境。一起留意牠的頭、腳步，以及剛才發生的事。'
+        }
+    ];
+
+    const $result = $('#dog-quiz-result');
+
+    function clearResults() {
+        $quiz.find('.quiz-feedback').text('').prop('hidden', true);
+        $result.text('');
+    }
+
+    $quiz.on('submit', function (event) {
+        event.preventDefault();
+
+        const answers = new FormData(this);
+        let correctCount = 0;
+
+        questions.forEach(function (question) {
+            const isCorrect = answers.get(question.name) === question.answer;
+
+            if (isCorrect) {
+                correctCount += 1;
+            }
+
+            const feedback = isCorrect ? '答對了。' : '再想想。';
+
+            $('#quiz-' + question.name + '-feedback')
+                .text(feedback + question.explanation)
+                .prop('hidden', false);
+        });
+
+        $result.text('答對 ' + correctCount + '／' + questions.length + ' 題，解析在各題下方。');
+    });
+
+    $quiz.on('reset', clearResults);
+    $quiz.on('change', 'input[type="radio"]', clearResults);
+});

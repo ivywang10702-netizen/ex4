@@ -33,7 +33,6 @@
 
         <nav id="main-nav" aria-label="主導覽">
             <a href="index.html">首頁</a>
-            <a href="index.html#intro">認識狗狗</a>
             <a href="guide.html" aria-current="page">狗狗肢體語言圖鑑</a>
         </nav>
     </div>
@@ -74,6 +73,73 @@
                 </div>
             </dl>
         </section>
+  <section class="dog-quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">🐾狗狗觀察小測驗🐾</h2>
+    <p>每題選一個答案，送出後就能看分數和解析。</p>
+
+    <form id="dog-quiz-form">
+        <div class="quiz-card">
+            <fieldset class="quiz-question">
+                <legend>1. 狗狗一邊搖尾巴，一邊往後退。你可以怎麼做？</legend>
+
+                <label>
+                    <input type="radio" name="tail" value="approach" required>
+                    牠在搖尾巴，可以繼續靠近。
+                </label>
+
+                <label>
+                    <input type="radio" name="tail" value="pause">
+                    先停一下，給牠空間，再觀察牠接下來的動作。
+                </label>
+
+                <p id="quiz-tail-feedback" class="quiz-feedback" hidden></p>
+            </fieldset>
+        </div>
+
+        <div class="quiz-card">
+            <fieldset class="quiz-question">
+                <legend>2. 狗狗壓低前腳、抬高屁股，接著輕快跳開又回頭。牠可能在做什麼？</legend>
+
+                <label>
+                    <input type="radio" name="play" value="invite" required>
+                    牠可能在邀請一起玩。
+                </label>
+
+                <label>
+                    <input type="radio" name="play" value="rest">
+                    牠準備趴下休息。
+                </label>
+
+                <p id="quiz-play-feedback" class="quiz-feedback" hidden></p>
+            </fieldset>
+        </div>
+
+        <div class="quiz-card">
+            <fieldset class="quiz-question">
+                <legend>3. 有人靠近時，狗狗反覆舔鼻子又轉開頭。還可以觀察什麼？</legend>
+
+                <label>
+                    <input type="radio" name="nose" value="food" required>
+                    只要看到舔鼻子，就可以拿零食繼續靠近。
+                </label>
+
+                <label>
+                    <input type="radio" name="nose" value="context">
+                    看牠有沒有往後退，並留意剛才發生了什麼。
+                </label>
+
+                <p id="quiz-nose-feedback" class="quiz-feedback" hidden></p>
+            </fieldset>
+        </div>
+
+        <div class="quiz-actions">
+            <button class="quiz-submit" type="submit">送出答案</button>
+            <button class="quiz-reset" type="reset">重新作答</button>
+        </div>
+
+        <p id="dog-quiz-result" class="quiz-result" role="status"></p>
+    </form>
+</section>
     </main>
 
     <div class="totopbt">
