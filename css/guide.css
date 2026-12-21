@@ -339,3 +339,19 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
+/* 手機版：縮小測驗按鈕 */
+@media (max-width: 768px) {
+    .dog-quiz .quiz-actions {
+        gap: 8px;
+    }
+
+    .dog-quiz .quiz-actions button {
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: auto;
+        min-height: 44px;
+        padding: 6px 14px;
+        font-size: 0.875rem;
+        line-height: 1.2;
+    }
+}
