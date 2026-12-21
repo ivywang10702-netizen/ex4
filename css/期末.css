@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;600;700;800&display=swap');
 
-/* 共用色票與基本樣式 */
+/* 1. 共用色票與基本樣式 */
 :root {
     --paper: #fffefa;
     --ink: #124b76;
@@ -39,12 +39,12 @@ button {
 }
 
 h1 {
-    font-weight: 800;
+    font-weight: 1000;
     letter-spacing: 0.035em;
     line-height: 1.2;
 }
 
-/* 頁首 Logo 與導覽列 */
+/* 2. 頁首 Logo 與導覽列 */
 header {
     display: flex;
     width: 100%;
@@ -157,7 +157,7 @@ nav a[aria-current="page"] {
     line-height: 1.6;
 }
 
-/* 首頁輪播：桌機和手機共用 16:9 橫圖 */
+/* 3. 首頁輪播：桌機和手機共用 16:9 橫圖 */
 .swiper.mySwiper {
     position: relative;
     width: 100%;
@@ -189,7 +189,9 @@ nav a[aria-current="page"] {
     object-position: center;
 }
 
+/* 兩張封面的大標題共用這段 */
 .swiper.mySwiper .swiper-slide h1 {
+    /* ① 把文字放在圖片上方並水平置中 */
     position: absolute;
     z-index: 1;
     top: 9%;
@@ -197,8 +199,12 @@ nav a[aria-current="page"] {
     width: 90%;
     margin: 0;
     transform: translateX(-50%);
-    font-size: clamp(1.25rem, 5.5vw, 4.5rem);
+
+    /* ② 調整字級：最小值、隨視窗縮放、最大值 */
+    font-size: clamp(1.5rem, 7vw, 6rem);
     line-height: 1.2;
+
+    /* ③ 調整文字顏色和陰影 */
     color: var(--ink);
     text-shadow: 0 0 12px var(--paper);
 }
@@ -208,7 +214,7 @@ nav a[aria-current="page"] {
     height: 20px;
 }
 
-/* 首頁介紹與說明書 */
+/* 4. 首頁介紹與說明書 */
 section {
     display: flex;
     flex-wrap: wrap;
@@ -323,7 +329,7 @@ section h1,
     background: var(--yellow);
 }
 
-/* 首頁圖鑑預覽 */
+/* 5. 首頁圖鑑預覽 */
 .guide-preview {
     display: block;
     width: min(80%, 1080px);
@@ -390,7 +396,7 @@ section h1,
     box-shadow: 0 8px 18px rgba(18, 75, 118, 0.14);
 }
 
-/* 圖鑑內頁配色與分類 */
+/* 6. 圖鑑內頁配色與分類 */
 body.guide-page {
     background-color: #fff8dc;
 }
@@ -448,7 +454,7 @@ body.guide-page {
     font-weight: 700;
 }
 
-/* 圖鑑下方的行為筆記 */
+/* 7. 圖鑑下方的行為筆記 */
 .reading-notes {
     display: block;
     width: min(100%, 860px);
@@ -521,7 +527,7 @@ body.guide-page {
     line-height: 1.7;
 }
 
-/* 回到頁首與頁尾 */
+/* 8. 回到頁首與頁尾 */
 .totopbt {
     position: fixed;
     right: 20px;
@@ -569,7 +575,7 @@ footer .gallery-sources a {
     text-underline-offset: 3px;
 }
 
-/* 手機版 */
+/* 9. 手機版 */
 @media (max-width: 768px) {
     .logo img {
         width: 30%;
@@ -707,7 +713,7 @@ footer .gallery-sources a {
     }
 }
 
-/* 窄螢幕改為單欄 */
+/* 10. 窄螢幕改為單欄 */
 @media (max-width: 600px) {
     .guide-preview {
         width: 90%;
@@ -723,7 +729,7 @@ footer .gallery-sources a {
     }
 }
 
-/* 減少動態效果 */
+/* 11. 減少動態效果 */
 @media (prefers-reduced-motion: reduce) {
     .guide-preview .preview-card img {
         transition: none;
